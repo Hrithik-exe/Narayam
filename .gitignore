@@ -1,0 +1,23 @@
+node_modules/
+dist/
+target/
+# data, secrets and exports must never be committed
+data/
+backups/
+*.db
+*.db-*
+*.sqlite*
+*.xlsx
+.env
+.env.*
+*.p12
+*.pfx
+*.jks
+*.pem
+*.key
+application-local.properties
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
