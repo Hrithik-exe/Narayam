@@ -90,7 +90,7 @@ public class SecurityConfig {
                     res.getWriter().write("{\"code\":\"FORBIDDEN\"}");
                 })
             )
-            .addFilterBefore(sessionLockFilter(), UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(sessionLockFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

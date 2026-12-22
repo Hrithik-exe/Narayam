@@ -19,6 +19,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import app.counter.pooja.PoojaRepository;
+
 @RestController
 @RequestMapping("/api/receipts")
 @Validated
