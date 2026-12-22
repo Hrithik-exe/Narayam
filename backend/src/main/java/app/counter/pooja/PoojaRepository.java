@@ -38,7 +38,7 @@ public class PoojaRepository {
         return jdbc.query(sql, MAPPER);
     }
 
-    Optional<Pooja> findById(int id) {
+    public Optional<Pooja> findById(int id) {
         return jdbc.query("SELECT * FROM poojas WHERE id = ?", MAPPER, id).stream().findFirst();
     }
 
