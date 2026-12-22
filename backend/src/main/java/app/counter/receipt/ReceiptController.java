@@ -25,10 +25,12 @@ import java.util.Map;
 class ReceiptController {
 
     private final ReceiptRepository repo;
+    private final PoojaRepository poojaRepo;
     private final JdbcTemplate jdbc;
 
-    ReceiptController(ReceiptRepository repo, JdbcTemplate jdbc) {
+    ReceiptController(ReceiptRepository repo, PoojaRepository poojaRepo, JdbcTemplate jdbc) {
         this.repo = repo;
+        this.poojaRepo = poojaRepo;
         this.jdbc = jdbc;
     }
 
@@ -109,12 +111,13 @@ class ReceiptController {
                     return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
                             .body(Map.of("code", "POOJA_ID_REQUIRED"));
                 }
-                var poojaOpt = new app.counter.pooja.PoojaRepository(jdbc).findById(itemReq.poojaId());
+                var poojaOpt = poojaRepo.findById(itemReq.poojaId());
                 if (poojaOpt.isEmpty() || !poojaOpt.get().active()) {
                     return ResponseEntity.status(HttpStatus.NOT_FOUND)
                             .body(Map.of("code", "POOJA_NOT_FOUND"));
                 }
-                if (!poojaOpt.get().needsReview() == false && !poojaOpt.get().active()) {
+                // Allow if active, regardless of needsReview
+                if (!poojaOpt.get().active()) {
                     return ResponseEntity.status(HttpStatus.CONFLICT)
                             .body(Map.of("code", "POOJA_INACTIVE"));
                 }
@@ -135,7 +138,7 @@ class ReceiptController {
             totalPaise += pricePaise;
             items.add(new ReceiptItem(
                     0, 0, poojaId, nameMl, nameEn, pricePaise,
-                    itemReq.devoteeName(), itemReq.nakshathra(), poojaDate.atStartOfDay().toInstant()
+                    itemReq.devoteeName(), itemReq.nakshathra(), poojaDate.atStartOfDay().atZone(java.time.ZoneOffset.of("+05:30")).toInstant()
             ));
             nakshathraCount++;
         }

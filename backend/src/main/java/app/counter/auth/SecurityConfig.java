@@ -61,7 +61,12 @@ public class SecurityConfig {
     }
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http, AuthFailureHandler failureHandler) throws Exception {
+    SessionLockFilter sessionLockFilter(JdbcTemplate jdbc) {
+        return new SessionLockFilter(jdbc);
+    }
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http, AuthFailureHandler failureHandler, SessionLockFilter sessionLockFilter) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sm -> sm
@@ -85,7 +90,7 @@ public class SecurityConfig {
                     res.getWriter().write("{\"code\":\"FORBIDDEN\"}");
                 })
             )
-            .addFilterBefore(new SessionLockFilter(), UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(sessionLockFilter(), UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

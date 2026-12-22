@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-class PoojaRepository {
+public class PoojaRepository {
 
     private final JdbcTemplate jdbc;
 
