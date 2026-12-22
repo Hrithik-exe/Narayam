@@ -27,9 +27,10 @@ class SessionLockFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String path = request.getRequestURI();
         // Skip lock check for login, setup, health, logout, unlock
-        if (path.equals("/api/auth/login") || path.equals("/api/auth/logout") ||
-            path.equals("/api/auth/unlock") || path.equals("/api/setup") ||
-            path.equals("/api/health")) {
+        // Use startsWith to handle potential trailing slashes or context path variations
+        if (path.startsWith("/api/auth/login") || path.startsWith("/api/auth/logout") ||
+            path.startsWith("/api/auth/unlock") || path.startsWith("/api/setup") ||
+            path.startsWith("/api/health")) {
             filterChain.doFilter(request, response);
             return;
         }
