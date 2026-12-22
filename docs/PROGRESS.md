@@ -24,9 +24,9 @@ Index only. Task statuses live in each account's file under `docs/areas/`. Statu
 |---|---|
 | SPEC, DESIGN, CLAUDE.md, README, .gitignore | tested (files reviewed; SPEC identical to the prompt) |
 | Frontend skeleton: language switch, bundled Malayalam font, server status | tested (4 tests, production build, headless browser in both languages; "connected" only against a test double) |
-| Backend skeleton: health check with database query | built but untested (Maven Central unreachable in the setup workspaces) |
+| Backend skeleton: health check with database query | tested (GitHub Actions CI: Maven verify passes, HealthTest passes) |
 | `scripts/start.bat` one-click start | built but untested (no Windows) |
-| Automatic build on GitHub (Windows) | built but untested (not yet run) |
+| Automatic build on GitHub (Windows) | tested (build workflow passes on push) |
 
 ## Needed from the user
 - [ ] Private GitHub repo with Claude access, and `main` protected: require a pull request and the `build` check

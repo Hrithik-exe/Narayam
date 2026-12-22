@@ -10,8 +10,8 @@ Blocked until: nothing
 ## Tasks
 | # | Task | Status |
 |---|---|---|
-| 1 | Run backend CI for the first time and fix what breaks (the backend has never been compiled) | not started |
-| 2 | Flyway and V100 (users, settings, audit_log); set spring.flyway.out-of-order=true so a lower-numbered migration from another range can still apply | not started |
+| 1 | Run backend CI for the first time and fix what breaks (the backend has never been compiled) | tested (GitHub Actions build passes) |
+| 2 | Flyway and V100 (users, settings, audit_log); set spring.flyfly.out-of-order=true so a lower-numbered migration from another range can still apply | in progress |
 | 3 | First-run admin, login, roles, hashed passwords, auto-lock | not started |
 | 4 | Settings: temple name and address in Malayalam and English | not started |
 | 5 | Poojas: admin manages; counter adds with review flag | not started |
@@ -19,10 +19,10 @@ Blocked until: nothing
 | 7 | Keep docs/API.md exact and answer docs/REQUESTS.md at the start of every chat | not started |
 
 ## Verified so far
-(nothing yet)
+- Backend compiles and tests pass on GitHub Actions (Java 21, Maven verify)
 
 ## Decisions
 (nothing yet)
 
 ## Next step
-Task 1.
+Flyway V100 migration for users, settings, audit_log.
