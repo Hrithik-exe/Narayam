@@ -18,7 +18,7 @@ Until login and HTTPS exist, the server listens on `127.0.0.1` only.
     frontend/   React + TypeScript (Vite)
       src/
     docs/       SPEC, DESIGN, PROGRESS
-    start.bat   Windows start
+    scripts/    start.bat (Windows one-click start)
 
 ## Database tables
 Schema changes are numbered Flyway migrations, added with the first task that needs them.
@@ -52,13 +52,13 @@ Schema changes are numbered Flyway migrations, added with the first task that ne
 10. Admin: poojas and review queue, festival picks, users, settings, date corrections, audit log, backup and restore
 
 ## API
-All under `/api`, JSON. "A" = admin only. Only `GET /api/health` exists today.
+The exact contract is in `docs/API.md`; this table is the overview. All under `/api`, JSON. "A" = admin only. Only `GET /api/health` exists today.
 
 | Method and path | Purpose |
 |---|---|
 | GET /health | server and database reachable |
 | GET /setup, POST /setup | first-run admin |
-| POST /auth/login, POST /auth/logout, GET /auth/me | sessions |
+| POST /auth/login, POST /auth/logout, GET /auth/me, POST /auth/unlock | sessions and the lock screen |
 | GET /poojas, POST /poojas | list; counter may add (flagged) |
 | PUT /poojas/{id}, DELETE /poojas/{id}, POST /poojas/{id}/review (A) | edit, deactivate, approve |
 | POST /receipts, GET /receipts, GET /receipts/{id} | create, search, view |

@@ -6,7 +6,7 @@ Offline receipt counter: Spring Boot + SQLite on a Windows PC, React web app. **
 Java 21 (JDK), Maven 3.9+, Node.js 22.12+. Internet is needed the first time to download libraries.
 
 ## One-click start (Windows)
-Double-click `start.bat`, then open http://localhost:8080 once the window says the application has started.
+Double-click `scripts/start.bat`, then open http://localhost:8080 once the window says the application has started.
 
 ## Development
     cd backend && mvn spring-boot:run     # API on 127.0.0.1:8080

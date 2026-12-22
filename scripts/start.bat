@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 where java >nul 2>nul || (echo Java 21 is not installed. & goto :fail)
 where mvn >nul 2>nul || (echo Maven is not installed. & goto :fail)
 where npm >nul 2>nul || (echo Node.js is not installed. & goto :fail)
