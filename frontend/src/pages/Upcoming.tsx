@@ -93,12 +93,12 @@ export function Upcoming() {
                 </TR>
               </THead>
               <TBody>
-                {data.map(item => (
+                {data.map((item: { itemId: number; devoteeName: string; poojaNameMl: string; poojaNameEn: string; poojaDate: string; phone: string; nakshathra: number; reminder: { channel: string; status: string; at: string } | null }) => (
                   <TR key={item.itemId}>
                     <TD>{formatDate(item.poojaDate, lang)}</TD>
                     <TD>{item.devoteeName}</TD>
                     <TD>{lang === 'ml' ? item.poojaNameMl : item.poojaNameEn}</TD>
-                    <TD>{t.nakshathras[item.nakshathra - 1]?.[lang === 'ml' ? 'labelMl' : 'labelEn']}</TD>
+                    <TD>{t.nakshathras[item.nakshathra - 1]}</TD>
                     <TD>{item.phone || '-'}</TD>
                     <TD>
                       {item.phone && !item.reminder && (

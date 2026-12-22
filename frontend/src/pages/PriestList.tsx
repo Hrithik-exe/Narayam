@@ -90,10 +90,10 @@ export function PriestList() {
                     </TR>
                   </THead>
                   <TBody>
-                    {group.entries.map((entry, i) => (
+                    {group.entries.map((entry: { devoteeName: string; nakshathra: number }, i) => (
                       <TR key={i}>
                         <TD>{entry.devoteeName}</TD>
-                        <TD>{t.nakshathras[entry.nakshathra - 1]?.[lang === 'ml' ? 'labelMl' : 'labelEn'] ?? ''}</TD>
+                        <TD>{t.nakshathras[entry.nakshathra - 1] ?? ''}</TD>
                       </TR>
                     ))}
                   </TBody>
