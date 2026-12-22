@@ -28,6 +28,16 @@ Index only. Task statuses live in each account's file under `docs/areas/`. Statu
 | `scripts/start.bat` one-click start | built but untested (no Windows) |
 | Automatic build on GitHub (Windows) | tested (build workflow passes on push) |
 
+## Phase 1: counter and printing (Account A)
+| Task | Status |
+|---|---|
+| Flyway + V100 (users, settings, audit_log) | built but untested (CI pending) |
+| First-run admin, login, roles, hashed passwords, auto-lock | built but untested (CI pending) |
+| Settings: temple name/address (ml/en) | built but untested (CI pending) |
+| Poojas: admin manage; counter add with review flag | built but untested (CI pending) |
+| Receipts: multi-person/pooja, number series, cash/UPI, cancel | built but untested (CI pending) |
+| API contract updated | built but untested (CI pending) |
+
 ## Needed from the user
 - [ ] Private GitHub repo with Claude access, and `main` protected: require a pull request and the `build` check
 - [ ] Before the calendar is tested: pages of the printed panchangam the temple uses, covering several months

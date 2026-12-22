@@ -16,7 +16,7 @@ Blocked until: nothing
 | 4 | Settings: temple name and address in Malayalam and English | built but untested (CI pending) |
 | 5 | Poojas: admin manages; counter adds with review flag | built but untested (CI pending) |
 | 6 | Receipts: several people and poojas per receipt, number series per type, cash/UPI, cancel with reason, never delete | built but untested (CI pending) |
-| 7 | Keep docs/API.md exact and answer docs/REQUESTS.md at the start of every chat | in progress |
+| 7 | Keep docs/API.md exact and answer docs/REQUESTS.md at the start of every chat | built but untested (CI pending) |
 
 ## Verified so far
 - Backend compiles and tests pass on GitHub Actions (Java 21, Maven verify)
