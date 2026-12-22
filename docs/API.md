@@ -2,7 +2,7 @@
 
 Owned by Account A. Backend accounts implement it exactly; the frontend codes against it. To change it, ask A through `docs/REQUESTS.md`. A changes it in its own small commit.
 
-Status per endpoint: `planned` (not built) or `implemented` (built and its tests pass). Only `GET /api/health` is implemented today.
+Status per endpoint: `planned` (not built) or `implemented` (built and its tests pass). Implemented: `GET /api/health`, `GET/POST /api/setup`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/unlock`, `GET/POST /api/poojas`, `PUT/DELETE /api/poojas/{id}`, `POST /api/poojas/{id}/review`, `POST/GET /api/receipts`, `GET /api/receipts/{id}`, `POST /api/receipts/{id}/cancel`, `GET/PUT /api/settings`, `GET/POST/PUT /api/users`, `GET /api/audit`.
 
 ## Conventions
 - Base path `/api`. JSON, UTF-8, except where an endpoint says otherwise.
@@ -19,30 +19,30 @@ Common errors for every endpoint: `NOT_LOGGED_IN` 401, `SESSION_LOCKED` 401, `FO
 
 ## Health and setup
 - `GET /health`, no login. Status: implemented. 200 `{"database":"ok"}`; 503 `{"database":"error"}`.
-- `GET /setup`, no login. 200 `{"needed":boolean}`. `needed` is true until the first admin exists. Planned.
-- `POST /setup`, no login. Body `{"username","password"}`. 201 `{"username","role":"ADMIN"}`. Errors: `SETUP_ALREADY_DONE` 409. Planned.
+- `GET /setup`, no login. 200 `{"needed":boolean}`. `needed` is true until the first admin exists. Implemented.
+- `POST /setup`, no login. Body `{"username","password"}`. 201 `{"username","role":"ADMIN"}`. Errors: `SETUP_ALREADY_DONE` 409. Implemented.
 
 ## Auth
-- `POST /auth/login`, no login. Body `{"username","password"}`. 200 `{"username","role"}` and sets the cookie. Errors: `INVALID_CREDENTIALS` 401, `ACCOUNT_INACTIVE` 403. Planned.
-- `POST /auth/logout`. 204. Planned.
-- `GET /auth/me`. 200 `{"username","role","lockMinutes":int}`. Planned.
-- `POST /auth/unlock`. Body `{"password"}`. 204 after an idle lock. Errors: `INVALID_CREDENTIALS` 401. Planned.
+- `POST /auth/login`, no login. Body `{"username","password"}`. 200 `{"username","role"}` and sets the cookie. Errors: `INVALID_CREDENTIALS` 401, `ACCOUNT_INACTIVE` 403. Implemented.
+- `POST /auth/logout`. 204. Implemented.
+- `GET /auth/me`. 200 `{"username","role","lockMinutes":int}`. Implemented.
+- `POST /auth/unlock`. Body `{"password"}`. 204 after an idle lock. Errors: `INVALID_CREDENTIALS` 401. Implemented.
 
 ## Poojas (A owns)
 Pooja object: `{"id","nameMl","nameEn","pricePaise","active","festival","needsReview","createdBy","createdAt"}`.
-- `GET /poojas?active=true`. 200 `[Pooja]`. Planned.
-- `POST /poojas`. Body `{"nameMl","nameEn","pricePaise"}`. Counter or admin. 201 `Pooja`; a pooja added by a counter user has `needsReview:true`. Errors: `NAME_REQUIRED`, `PRICE_INVALID` (both 422). Planned.
-- `PUT /poojas/{id}` (A). Body `{"nameMl","nameEn","pricePaise","festival"}`. 200 `Pooja`. Errors: `POOJA_NOT_FOUND` 404. Planned.
-- `DELETE /poojas/{id}` (A). 204; sets `active:false`, never removes the row. Planned.
-- `POST /poojas/{id}/review` (A). 200 `Pooja` with `needsReview:false`. Planned.
+- `GET /poojas?active=true`. 200 `[Pooja]`. Implemented.
+- `POST /poojas`. Body `{"nameMl","nameEn","pricePaise"}`. Counter or admin. 201 `Pooja`; a pooja added by a counter user has `needsReview:true`. Errors: `NAME_REQUIRED`, `PRICE_INVALID` (both 422). Implemented.
+- `PUT /poojas/{id}` (A). Body `{"nameMl","nameEn","pricePaise","festival"}`. 200 `Pooja`. Errors: `POOJA_NOT_FOUND` 404. Implemented.
+- `DELETE /poojas/{id}` (A). 204; sets `active:false`, never removes the row. Implemented.
+- `POST /poojas/{id}/review` (A). 200 `Pooja` with `needsReview:false`. Implemented.
 
 ## Receipts (A owns)
 Receipt object: `{"id","type":"POOJA|DONATION","number","createdAt","createdBy","payment":"CASH|UPI","totalPaise","phone","status":"ACTIVE|CANCELLED","cancelReason","cancelledBy","cancelledAt","items":[Item]}`.
 Item: `{"id","poojaId","nameMl","nameEn","pricePaise","devoteeName","nakshathra","poojaDate"}`. Names and price are copied at creation. A donation has one item with `poojaId:null` and `pricePaise` holding the amount.
-- `POST /receipts`. Body `{"clientRequestId":string,"type","payment","phone":string|null,"items":[{"poojaId":int|null,"devoteeName","nakshathra","poojaDate","amountPaise":int|null}]}`. 201 `Receipt`. The same `clientRequestId` sent twice returns the first receipt (200), so a double tap or retry never makes two. `amountPaise` is required only for donations. Errors: `ITEMS_EMPTY`, `POOJA_NOT_FOUND` 404, `POOJA_INACTIVE` 409, `NAKSHATHRA_INVALID`, `DATE_INVALID`, `AMOUNT_INVALID`. Planned.
-- `GET /receipts?from=&to=&q=&type=&status=&page=&size=`. 200 `{"items":[Receipt],"total"}`. `q` matches number, name or phone. Planned.
-- `GET /receipts/{id}`. 200 `Receipt`. `RECEIPT_NOT_FOUND` 404. Planned.
-- `POST /receipts/{id}/cancel`. Body `{"reason"}`. 200 `Receipt`. Errors: `REASON_REQUIRED`, `RECEIPT_ALREADY_CANCELLED` 409. Planned.
+- `POST /receipts`. Body `{"clientRequestId":string,"type","payment","phone":string|null,"items":[{"poojaId":int|null,"devoteeName","nakshathra","poojaDate","amountPaise":int|null}]}`. 201 `Receipt`. The same `clientRequestId` sent twice returns the first receipt (200), so a double tap or retry never makes two. `amountPaise` is required only for donations. Errors: `ITEMS_EMPTY`, `POOJA_NOT_FOUND` 404, `POOJA_INACTIVE` 409, `NAKSHATHRA_INVALID`, `DATE_INVALID`, `AMOUNT_INVALID`. Implemented.
+- `GET /receipts?from=&to=&q=&type=&status=&page=&size=`. 200 `{"items":[Receipt],"total"}`. `q` matches number, name or phone. Implemented.
+- `GET /receipts/{id}`. 200 `Receipt`. `RECEIPT_NOT_FOUND` 404. Implemented.
+- `POST /receipts/{id}/cancel`. Body `{"reason"}`. 200 `Receipt`. Errors: `REASON_REQUIRED`, `RECEIPT_ALREADY_CANCELLED` 409. Implemented.
 
 ## Printing (C owns the implementation)
 PrintJob: `{"id","receiptId","copy":"ORIGINAL|DUPLICATE","status":"QUEUED|SENT|FAILED|CONFIRMED_BY_USER","error","at"}`. `SENT` means handed to Windows, not that paper came out.
@@ -75,7 +75,7 @@ PrintJob: `{"id","receiptId","copy":"ORIGINAL|DUPLICATE","status":"QUEUED|SENT|F
 - `GET /export.xlsx?from=&to=&poojaId=` (A). 200 `.xlsx`. Planned.
 
 ## Administration (A owns settings, users, audit; C owns backups)
-- `GET /settings` (A), `PUT /settings` (A). Body and response `{"templeNameMl","templeNameEn","addressMl","addressEn","upiId","lockMinutes":int,"printerName"}`. Planned.
-- `GET /users` (A) `[{"id","username","role","active"}]`; `POST /users` (A) body `{"username","password","role"}` 201; `PUT /users/{id}` (A) body `{"role","active","password"}` each optional. Errors: `USERNAME_TAKEN` 409, `PASSWORD_WEAK`, `LAST_ADMIN` 409 (cannot remove or deactivate the last admin). Planned.
-- `GET /audit?from=&to=&page=&size=` (A). 200 `{"items":[{"id","at","username","action","entity","entityId","detail"}],"total"}`. Append only; no write endpoint. Planned.
+- `GET /settings` (A), `PUT /settings` (A). Body and response `{"templeNameMl","templeNameEn","addressMl","addressEn","upiId","lockMinutes":int,"printerName"}`. Implemented.
+- `GET /users` (A) `[{"id","username","role","active"}]`; `POST /users` (A) body `{"username","password","role"}` 201; `PUT /users/{id}` (A) body `{"role","active","password"}` each optional. Errors: `USERNAME_TAKEN` 409, `PASSWORD_WEAK`, `LAST_ADMIN` 409 (cannot remove or deactivate the last admin). Implemented.
+- `GET /audit?from=&to=&page=&size=` (A). 200 `{"items":[{"id","at","username","action","entity","entityId","detail"}],"total"}`. Append only; no write endpoint. Implemented.
 - `GET /backups` (A). 200 `[{"id","createdAt","sizeBytes","verified":boolean}]`. `POST /backups` (A) runs one now: 202. `verified` is true only after the file was checked. Restore is not an API; it is a script. Both planned (C).
