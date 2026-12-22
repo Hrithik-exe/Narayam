@@ -15,7 +15,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "spring.datasource.url=jdbc:sqlite::memory:")
+        properties = "spring.datasource.url=jdbc:sqlite:file::memory:?cache=shared")
 class ReceiptTest {
 
     @Value("${local.server.port}")
