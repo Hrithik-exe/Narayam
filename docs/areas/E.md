@@ -1,6 +1,6 @@
 # Area E: Reports, reminders, devotees, security
 Owner: Account E. Branch prefix `e/`. Migrations: V4xx.
-Blocked until: A's receipt endpoints and B's calendar endpoints are merged
+Blocked until: each task starts only after the endpoints it reads are merged and tested. Receipts (A) for tasks 1, 2, 3 and 5; the calendar (B) for upcoming dates; task 4 (devotees) needs only A's login and first commit. Task 6 only when the user says.
 
 ## Role rules
 - Start a task only once the endpoints it needs are merged (see Blocked until, and docs/areas/A.md and B.md).

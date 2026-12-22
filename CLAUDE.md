@@ -37,13 +37,15 @@ Chats run on different accounts and share no memory. If it is not written in thi
 ## Accounts and ownership
 Five Claude accounts (A to E) work on this project in parallel and share no memory. This repository is the only shared memory.
 
-| Account | Owns | Migrations |
-|---|---|---|
-| A | backend common, auth, settings, audit, pooja, receipt; docs structure; docs/API.md; CLAUDE.md upkeep | V1xx |
-| B | backend calendar (pure logic, no database access) | V2xx |
-| C | backend print, backup | V3xx |
-| D | frontend/ except the Dashboard, Reminders and Bookings pages | none |
-| E | backend report, reminder, devotee; frontend Dashboard, Reminders and Bookings pages | V4xx |
+| Account | Owns | Paths | Migrations |
+|---|---|---|---|
+| A | backend common, auth, settings, audit, pooja, receipt; docs structure; docs/API.md; CLAUDE.md upkeep; scripts/ | `backend/src/main/java/app/counter/{common,auth,settings,audit,pooja,receipt}/`, their tests, `backend/pom.xml`, `application.properties`, `.github/` | V1xx |
+| B | backend calendar (pure logic, no database access) | `app/counter/calendar/` and its tests | V2xx |
+| C | backend print, backup | `app/counter/{print,backup}/`, their tests, `backend/src/main/resources/fonts/` | V3xx |
+| D | frontend/ except the Dashboard, Reminders and Bookings pages | `frontend/`, including the setup skeleton already there (`App.tsx`, `i18n.ts`, tests) | none |
+| E | backend report, reminder, devotee; frontend Dashboard, Reminders and Bookings pages | `app/counter/{report,reminder,devotee}/`, their tests, `frontend/src/pages/{Dashboard,Reminders,Bookings}*` | V4xx |
+
+Migrations live in `backend/src/main/resources/db/migration/` and are named `V<number>__<what>.sql`. Files created in the setup chat belong to the account that owns their folder. If you need a dependency (a library) in `pom.xml` or `package.json`, A (backend) or D (frontend) adds it: ask through REQUESTS.md, or add it yourself on your branch if the user agrees, and say so in your area file.
 
 Rules for all accounts:
 - Edit only files in your own area. For a change elsewhere, append a line to docs/REQUESTS.md ("YYYY-MM-DD from X to Y: what and why") and tell the user.
@@ -53,3 +55,9 @@ Rules for all accounts:
 - After each task update only docs/areas/<your letter>.md.
 - If you cannot push, give the user the changed files as a zip and say so.
 - docs/SPEC.md and this file change only with the user's approval.
+
+## How to tell whether work is merged
+Run `git fetch` and `git log origin/main`, then read the blocking account's area file on `main`. Work counts as merged only when it is on `main` and its row in that account's area file says `tested`. If you cannot reach GitHub, ask the user. Do not assume.
+
+## If Maven Central or npm is unreachable in your workspace
+Say so plainly. Do not look for another route. Mark backend work `built but untested`, and rely on the GitHub build (`.github/workflows/ci.yml`); ask the user to paste its log if it fails.

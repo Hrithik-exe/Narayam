@@ -1,6 +1,6 @@
 # Area D: Frontend
 Owner: Account D. Branch prefix `d/`. Migrations: none.
-Blocked until: A's first commit is merged. Screens can only be run end to end after A's endpoints are merged
+Blocked until: A's first commit is on main. Tasks 1 and 2 start then. Each later screen can be run end to end only after the endpoints it uses are merged and tested. Task 7 also needs E's HTTPS work (phase 6).
 
 ## Role rules
 - Build only against docs/API.md. If an endpoint is missing or unclear, ask A through docs/REQUESTS.md; do not guess.

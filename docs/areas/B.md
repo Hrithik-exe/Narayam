@@ -1,6 +1,6 @@
 # Area B: Calendar
 Owner: Account B. Branch prefix `b/`. Migrations: V2xx.
-Blocked until: A's first commit is merged
+Blocked until: A's first commit is on main. Not blocked after that. Do not add the PUT /calendar endpoint until A's login is merged; never add an unauthenticated stand-in. The service and its tests do not need it.
 
 ## Role rules
 - Pure logic: no database access and no web code in the calculation classes. A thin service and controller sit on top.
