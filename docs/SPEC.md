@@ -17,8 +17,13 @@ Approved 2026-12-27. It replaces the earlier setup prompt (still in git history)
   10) Audit: Append-only audit_logs (before/after JSON, user/role, reason) w/ SQLite BEFORE UPDATE/DELETE abort triggers + UI diff viewer.
   11) UI: Warm ivory #FAF8F4/white/slate #1E242B/maroon #7A1E24/brass #B5822A, strict en.json/ml.json (zero hardcoded text), EN|മലയാളം toggle, tabular-nums.
 
+## Also in scope for v1
+- Donations, labelled "സംഭാവന" in Malayalam (never "തര്‍പ്പണ").
+- Repeat and recurring bookings (feature 7).
+- Static offline UPI QR; the UPI ID comes from settings, never from the repository.
+
 ## Nakshatra seed names (1 to 27, in order)
 അശ്വതി, ഭരണി, കാർത്തിക, രോഹിണി, മകയിരം, തിരുവാതിര, പുണർതം, പൂയം, ആയില്യം, മകം, പൂരം, ഉത്രം, അത്തം, ചിത്തിര, ചോതി, വിശാഖം, അനിഴം, തൃക്കേട്ട, മൂലം, പൂരാടം, ഉത്രാടം, തിരുവോണം, അവിട്ടം, ചതയം, പൂരുരുട്ടാതി, ഉത്രട്ടാതി, രേവതി.
 
 ## Not in scope unless the user approves
-These were in the earlier specification and are not in this one: Android or LAN access, UPI QR, donations, festival mode, repeat booking by computed star, computed panchangam, phone-based devotee autofill, encrypted database.
+These are out of scope for v1: Android or LAN mode, festival mode, computed panchangam, phone-based devotee autofill, encrypted database.

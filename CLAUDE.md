@@ -14,14 +14,19 @@ Do not create, edit, scaffold or restructure anything until the user says to sta
 Never reprint unchanged code or whole unchanged files. Use whichever costs fewer tokens:
 - Exact edit (default): file path, line numbers, existing code, full replacement.
 - `.patch` unified diff: only if shorter.
+- Deliver each change once, in one format: never both a patch and standalone files.
+- Never regenerate unchanged docs.
 
-End every completed update with a 5-line note in `docs/HANDOFF.md`.
+End every completed update with the 5-line `docs/HANDOFF.md` note as plain text in the reply, not as a file.
 
 ## Ownership
 | Account | Role | Paths |
 |---|---|---|
 | 1 | Architect, Core Platform and Packaging | `docs/`, `CLAUDE.md`, `backend/pom.xml`, `backend/src/main/resources/`, `com.narayam.{NarayamApplication,config,security,common,auth,settings,audit}`, `scripts/build-windows.ps1` |
-| 2 to 5 | Not yet assigned here | The user will supply them. Do not guess. |
+| 2 | Domain backend | `backend/src/main/java/com/narayam/{pooja,calendar,receipt,booking,reminder,print,report,backup}/` |
+| 3 | Frontend core and counter | `frontend/` root configs, `frontend/public/fonts/`, `frontend/src/{main.tsx,App.tsx,api,i18n,layouts,types,utils,styles,components/print,pages/Login,pages/Counter,pages/Bookings}` |
+| 4 | Frontend screens | `frontend/src/{components/ui,pages/Reminders,pages/Dashboard,pages/Settings}/` |
+| 5 | Tests and dev tooling | `backend/src/test/`, `frontend/src/**/*.test.*`, `scripts/dev.ps1` |
 
 Edit only your own paths. Account 1 never edits paths belonging to accounts 2 to 5.
 
