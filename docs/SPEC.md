@@ -1,66 +1,24 @@
-# PROJECT SETUP PROMPT
+# Narayam specification
 
-You are setting up a project that will be built over many chats, on different Claude accounts that share no memory. Everything the next chat needs must be written inside the project.
+Approved 2026-12-27. It replaces the earlier setup prompt (still in git history). Change it only with the user's approval.
 
-## What we are building
-A receipt counter app for a local temple in Kerala. Never name the temple; its name and address are editable in Settings.
+- Offline-first bilingual (ml/en) Kerala temple Windows desktop app (jpackage .exe wrapping 1 Spring Boot fat JAR serving React dist/ from static/, single origin 127.0.0.1, SPA fallback).
+- Data & Core: External data dir (%LOCALAPPDATA%\Narayam or NARAYAM_DATA_DIR, never Program Files), narayam.lock single-instance lock, SQLite (WAL, foreign_keys=ON, busy_timeout=5000, pool=1), Flyway (spring-boot-starter-flyway, ddl-auto=validate), integer paise (long/BIGINT, zero floats, ₹1,23,456.00), UTC timestamps + IST business dates, RFC 9457 ProblemDetail + rolling logs. Target baseline: JDK 25 LTS, Spring Boot 4.1.x, React 19.3.x, Vite 8.x, TS 6.x, Tailwind v4 (@tailwindcss/vite, @import "tailwindcss";, no tailwind.config.js), Apache POI 6.0.1.
+- Features:
+  1) Setup/Auth/RBAC: First-run wizard (no hardcoded admin123), BCrypt, opaque SHA-256 DB sessions (HttpOnly+SameSite=Strict+CSRF), ADMIN|COUNTER_STAFF|AUDITOR(RO).
+  2) Settings/Users: Bilingual temple profile/logo, receipt prefix, FY month, print mode, allow_staff_calendar_entry, user CRUD/reset, secondary backup dir, auto_backup_on_exit.
+  3) Catalog: Deities, categories, poojas (EN/ML, phonetic aliases, paise, variable_amount, requires_nakshatra, max_daily_quota, print_token, active, @Version; deactivate-only).
+  4) Manual Calendar (NO astro/sankramam math): Seed nakshatras(1-27)+kollavarsham_months(1-12); user-entered calendar_entries (gregorian_date PK, Kollam Y/M/D, star 1/2+end time, tithi EN/ML, festival EN/ML), single/quick-fill/bulk grid/CSV-XLSX template+dryRun import. Never blocks billing if unmapped.
+  5) Counter/Receipts: Keyboard-first (F2 devotee, F4 pooja, F8 pay, Ctrl+Enter issue/print, Esc clear), fuzzy EN/ML/phonetic search, multi-line cart, CASH|UPI|CARD|BANK|SPLIT+UTR+change, Idempotency-Key, gapless atomic NR/{FY}/{00001}, snapshot names/prices, immutable (cancel w/ reason, no delete), reprint count + DUPLICATE/പകർപ്പ് watermark.
+  6) Print: Offline bundled Noto Sans Malayalam + Inter (.woff2, line-height>=1.55); HarfBuzz-safe @media print (58/80mm, A5, A4, preprinted, prasad token, QR); optional 1-bit monochrome ESC/POS raster (port 9100/spooler).
+  7) Bookings/Reminders: ONCE|MONTHLY_NAKSHATRA(entered/manual dates)|MONTHLY_GREGORIAN|ANNUAL_KOLLAM|ANNUAL_GREGORIAN; Today/3d/7d/Overdue, copy bilingual msg, wa.me link, convert-to-receipt, printable Priest Daily Vazhipadu Sheet.
+  8) Closures/Reports: Cash variance shift close, KPIs+charts, Apache POI .xlsx (receipts/poojas/closures) w/ Malayalam Unicode.
+  9) Backups: VACUUM INTO + .sha256, 30d/12m retention, mirror dir, scheduled+exit hook, admin pwd+checksum+PRE_RESTORE snapshot+restart swap.
+  10) Audit: Append-only audit_logs (before/after JSON, user/role, reason) w/ SQLite BEFORE UPDATE/DELETE abort triggers + UI diff viewer.
+  11) UI: Warm ivory #FAF8F4/white/slate #1E242B/maroon #7A1E24/brass #B5822A, strict en.json/ml.json (zero hardcoded text), EN|മലയാളം toggle, tabular-nums.
 
-## Platform
-- Offline first. A Windows PC at the counter runs the server and database. Android phones/tablets connect over local Wi-Fi.
-- React + TypeScript (installable web app), Spring Boot, SQLite.
-- One-click start on Windows.
+## Nakshatra seed names (1 to 27, in order)
+അശ്വതി, ഭരണി, കാർത്തിക, രോഹിണി, മകയിരം, തിരുവാതിര, പുണർതം, പൂയം, ആയില്യം, മകം, പൂരം, ഉത്രം, അത്തം, ചിത്തിര, ചോതി, വിശാഖം, അനിഴം, തൃക്കേട്ട, മൂലം, പൂരാടം, ഉത്രാടം, തിരുവോണം, അവിട്ടം, ചതയം, പൂരുരുട്ടാതി, ഉത്രട്ടാതി, രേവതി.
 
-## Language and calendar
-- Every screen, error and receipt in Malayalam or English, switchable anytime. Bundle a Malayalam font offline.
-- All 27 nakshathras: അശ്വതി, ഭരണി, കാർത്തിക, രോഹിണി, മകയിരം, തിരുവാതിര, പുണർതം, പൂയം, ആയില്യം, മകം, പൂരം, ഉത്രം, അത്തം, ചിത്തിര, ചോതി, വിശാഖം, അനിഴം, തൃക്കേട്ട, മൂലം, പൂരാടം, ഉത്രാടം, തിരുവോണം, അവിട്ടം, ചതയം, പൂരുരുട്ടാതി, ഉത്രട്ടാതി, രേവതി.
-- Kollavarsham calendar beside Gregorian, computed offline with Kerala rules (sankramam cutoff, star of the day, Lahiri ayanamsa).
-- Book by date or by the next occurrence of a star in a Malayalam month.
-- Admin can correct any date. Test against a printed Kerala panchangam.
-
-## Receipt counter
-- Select poojas, enter name, nakshathra, date, optional phone; show total; save and print.
-- Several people and poojas per receipt. Fast keyboard and touch use.
-- Cash/UPI, reprints marked "Duplicate", daily closing report.
-- Counter person can add a pooja (Malayalam name, English name, price); record who and when, and flag it for admin review. Only admin edits, removes or reprices.
-
-## Features
-1. Priest's daily list: print today's poojas grouped by pooja, with names and nakshathras, in Malayalam.
-2. Repeat booking: every Malayalam month on the person's star, up to 12 months. Show all dates and total before payment.
-3. Returning devotee: phone number fills saved family names and stars, stored only with consent.
-4. UPI QR with the temple's UPI ID and exact amount; counter person confirms payment manually.
-5. Donations: separate receipt type and number series, reported separately.
-6. Festival mode: admin picks poojas shown as large one-tap buttons.
-
-## Printing
-- 80mm thermal USB printer on the PC (not bought yet). Android prints through the PC.
-- Print receipts as images so Malayalam renders. On failure, keep the receipt and allow retry.
-
-## Data, analytics, reminders
-- Database is the source of truth; export to Excel with date and pooja filters.
-- Dashboard: daily/monthly collection, top poojas, donations, payment type, busy days, upcoming poojas.
-- Upcoming list with one-tap prefilled WhatsApp (wa.me) or SMS message. No paid API. Only message people who agreed.
-
-## Security
-- Admin and counter roles, hashed passwords, auto-lock.
-- HTTPS on the local network, encrypted database, encrypted daily backups to a second drive, tested restore.
-- Receipts are never deleted, only cancelled with a reason. Audit log. Admin-only export. Validate all input.
-
-## No fake functionality
-- No placeholders, mock data, dummy buttons, hardcoded results or "coming soon".
-- Never show "printed", "saved", "sent", "paid" or "backed up" unless confirmed. If it can't be confirmed, say so and let the user mark it.
-- Never fail silently. Never weaken or bypass a test.
-- If you can't build or test something, say so plainly.
-
-## YOUR TASK IN THIS FIRST CHAT: SETUP ONLY
-Create:
-1. docs/SPEC.md: this whole prompt, unchanged except for later changes I approve.
-2. docs/DESIGN.md: folder structure, database tables, screens, API list.
-3. docs/PROGRESS.md: phases with small tasks, each marked not started / in progress / built but untested / tested.
-4. CLAUDE.md: rules for every future chat: read SPEC, DESIGN and PROGRESS first; verify the last work before adding more; do one small task at a time; update PROGRESS after each; record decisions and next step.
-5. An empty runnable frontend and backend skeleton, a .gitignore and a README with run steps.
-
-Phases: counter and printing, calendar, dashboard and export, extra features, reminders, security hardening.
-
-Never put passwords, keys, the UPI ID or real devotee data in the code or repository.
-
-Run the skeleton if you can and tell me what you verified. If you can push to a private GitHub repo, do so; otherwise give me the project as a zip. Then stop and wait for my OK.
+## Not in scope unless the user approves
+These were in the earlier specification and are not in this one: Android or LAN access, UPI QR, donations, festival mode, repeat booking by computed star, computed panchangam, phone-based devotee autofill, encrypted database.
